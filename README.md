@@ -25,7 +25,7 @@
 
 1. Beat Saber を 1.47.0 に合わせる (BSManager などのバージョン管理ツールを推奨)
 2. BSIPA と上記の依存 MOD をインストールする
-3. [Releases](https://github.com/denpadokei/VoiceNote/releases) から `VoiceNote-2.0.0-bs1.47.0.zip` をダウンロードし、`Plugins` フォルダをゲームフォルダへ上書きコピーする
+3. [Releases](https://github.com/denpadokei/VoiceNote/releases) から `VoiceNote-3.0.0-bs1.47.0.zip` をダウンロードし、`Plugins` フォルダをゲームフォルダへ上書きコピーする
 
 ## 使い方
 
