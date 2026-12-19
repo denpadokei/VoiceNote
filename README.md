@@ -18,14 +18,14 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| Beat Saber | 1.40.8 |
+| Beat Saber | 1.47.0 |
 | 依存 MOD | BSIPA 4.3.6 / SiraUtil 3.2.0 / BeatSaberMarkupLanguage 1.12.5 / SongCore 3.15.3 |
 
 ## インストール
 
-1. Beat Saber を 1.40.8 に合わせる (BSManager などのバージョン管理ツールを推奨)
+1. Beat Saber を 1.47.0 に合わせる (BSManager などのバージョン管理ツールを推奨)
 2. BSIPA と上記の依存 MOD をインストールする
-3. [Releases](https://github.com/denpadokei/VoiceNote/releases) から `VoiceNote-2.0.0-bs1.40.8.zip` をダウンロードし、`Plugins` フォルダをゲームフォルダへ上書きコピーする
+3. [Releases](https://github.com/denpadokei/VoiceNote/releases) から `VoiceNote-3.0.0-bs1.47.0.zip` をダウンロードし、`Plugins` フォルダをゲームフォルダへ上書きコピーする
 
 ## 使い方
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Reflection;
 using UnityEngine;
 using VoiceNote.Configuration;
 using Zenject;
@@ -54,18 +55,18 @@ namespace VoiceNote
             if (this._lastAudioPos < nowAudioPos) {
                 var audioCount = nowAudioPos - this._lastAudioPos;
                 waveData = new float[audioCount];
-                this._audioClip.GetData(waveData, this._lastAudioPos);
+                s_getData(this._audioClip, waveData, this._lastAudioPos);
             }
             else if (this._lastAudioPos > nowAudioPos) {
                 var audioBuffer = this._audioClip.samples * this._audioClip.channels;
                 var audioCount = audioBuffer - this._lastAudioPos;
 
                 var wave1 = new float[audioCount];
-                this._audioClip.GetData(wave1, this._lastAudioPos);
+                s_getData(this._audioClip, wave1, this._lastAudioPos);
 
                 var wave2 = new float[nowAudioPos];
                 if (nowAudioPos != 0) {
-                    this._audioClip.GetData(wave2, 0);
+                    s_getData(this._audioClip, wave2, 0);
                 }
 
                 waveData = new float[audioCount + nowAudioPos];
@@ -81,7 +82,21 @@ namespace VoiceNote
         #endregion
         //ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*
         #region // プライベートメソッド
-
+        private static Func<AudioClip, float[], int, bool> CreateGetDataDelegate()
+        {
+            var method = typeof(AudioClip).GetMethod(
+                "GetData",
+                BindingFlags.Public | BindingFlags.Instance,
+                null,
+                new[] { typeof(float[]), typeof(int) },
+                null);
+            if (method == null) {
+                throw new MissingMethodException(nameof(AudioClip), "GetData(float[], int)");
+            }
+            return (Func<AudioClip, float[], int, bool>)Delegate.CreateDelegate(
+                typeof(Func<AudioClip, float[], int, bool>),
+                method);
+        }
         #endregion
         //ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*
         #region // メンバ変数
@@ -92,6 +107,7 @@ namespace VoiceNote
         private float _ampGain = 10;
         private readonly float[] _aveLevel = new float[s_frameCount];
         private const int s_frameCount = 10;
+        private static readonly Func<AudioClip, float[], int, bool> s_getData = CreateGetDataDelegate();
         private float[] _waveData;
         #endregion
         //ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*
